@@ -12,6 +12,21 @@
 - **Database**: MySQL, Oracle
 - **Cloud/Infra**: AWS, CI/CD (Github, Gitlab)
 - **Other**: GraphQL (Apollo Server), TypeScript
+- **AI**: Claude API (구조화 출력, 프롬프트 캐싱), LLM 에이전트 설계, 프롬프트 엔지니어링
+
+---
+
+## 🚀 Side Project
+
+### php2nest: 레거시 PHP → NestJS AI 마이그레이션 에이전트 | 2026.12
+[github.com/Enosh-Yu/php2nest](https://github.com/Enosh-Yu/php2nest)
+
+CodeIgniter 3 컨트롤러와 모델을 읽어 NestJS 모듈과 Jest 테스트로 옮기는 CLI 도구. 성공 기준을 "그럴듯한 코드"가 아니라 **원본 PHP와 같은 요청에 같은 응답을 내는지**로 두고 설계했습니다.
+- **분석기**: php-parser AST로 라우트, 검증 규칙, Query Builder 체인, 응답 상태 코드, SQL 스키마를 구조화된 JSON으로 추출
+- **생성 에이전트**: Claude API로 모델과 컨트롤러를 생성하되, Prisma 스키마와 앱 뼈대, mysqli 문자열 반환이나 CI3 검증 순서 같은 레거시 동작은 결정적 코드와 런타임 도우미로 고정
+- **자기 수정 루프**: 생성 결과를 설치, 타입 체크하고 PHP 원문에서 기대값을 뽑은 Jest 테스트를 만들어 실행한 뒤, 실패를 파일을 만든 단계로 되돌려 최대 3회 수정
+- **골든 테스트**: 라우트와 검증 규칙에서 경계값 요청을 자동 생성해 두 앱의 응답과 DB 결과를 비교하는 `verify` 명령. 벤치마크 앱에서 108개 요청과 4개 테이블 모두 일치, 일부러 넣은 버그는 필드 단위로 검출
+- **Tech**: TypeScript, Node.js, Claude API, NestJS 11, Prisma 7, Jest, Vitest, Docker, GitHub Actions
 
 ---
 
