@@ -12,11 +12,20 @@
 - **Database**: MySQL, Oracle
 - **Cloud/Infra**: AWS, CI/CD (Github, Gitlab)
 - **Other**: GraphQL (Apollo Server), TypeScript
-- **AI**: Claude API (구조화 출력, 프롬프트 캐싱), LLM 에이전트 설계, 프롬프트 엔지니어링
+- **AI**: Claude API (구조화 출력, 프롬프트 캐싱), MCP 서버, LLM 에이전트 설계, 프롬프트 엔지니어링
 
 ---
 
 ## 🚀 Side Project
+
+### legacy-db-mcp: 레거시 MySQL용 읽기 전용 MCP 서버 | 2026.12
+[github.com/Enosh-Yu/legacy-db-mcp](https://github.com/Enosh-Yu/legacy-db-mcp)
+
+외래 키도 설명도 없는 오래된 MySQL을 AI가 근거를 갖고 이해하고, 읽기 전용으로만 조회하게 하는 MCP 서버. 관계와 상태값의 뜻을 스키마가 아니라 **PHP 코드에서 찾아 파일과 줄 번호로 제시**합니다.
+- **관계 추정**: 컬럼 이름, 실제 값의 겹침, CodeIgniter 3의 JOIN을 합쳐 판단. 외래 키가 없는 테스트용 쇼핑몰 DB에서 관계 35개 중 34개를 찾았고 틀린 것은 없음
+- **권한 설계**: SELECT 전용 계정 강제, SQL 검사, 읽기 전용 트랜잭션, 자원 제한, 민감 컬럼 차단을 겹쳐 적용. 공개된 우회 사례를 포함한 공격 SQL 56개 차단
+- **사람의 확정**: 추정과 확정을 구분하고, 확정은 사람이 관리하는 용어 사전으로만 가능
+- **Tech**: TypeScript, Node.js, MCP SDK v2, MySQL 5.7/8.0, php-parser, Vitest, Docker, GitHub Actions
 
 ### php2nest: 레거시 PHP → NestJS AI 마이그레이션 에이전트 | 2026.12
 [github.com/Enosh-Yu/php2nest](https://github.com/Enosh-Yu/php2nest)
